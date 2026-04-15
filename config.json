@@ -1,0 +1,31 @@
+{
+  "capture_dir": ".",
+  "server_port": 8642,
+  "poll_interval_ms": 1000,
+  "max_output_size_bytes": 10485760,
+  "default_regex_mode": "line",
+  "ansi_strip_on_capture": true,
+  "prompt_pattern": "^[\\\\w+@\\\\w+ [^]]+]$",
+  "terminal_colors": [
+    "#e06c75",
+    "#61afef",
+    "#98c379",
+    "#e5c07b",
+    "#c678dd",
+    "#56b6c2",
+    "#be5046",
+    "#d19a66"
+  ],
+  "watched_dirs": [
+    {
+      "path": "/tmp/commands",
+      "label": "Commands",
+      "recursive": false,
+      "adapter_type": "file_watcher",
+      "adapter_config": {
+        "exclude_extensions": [],
+        "id_from_filename": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+#!/bin/bash
+# capture-stop — stop capture for the current terminal session
+
+if [[ -z "$CAPTURE_SESSION_ID" ]]; then
+    echo "No active capture session in this terminal."
+    exit 1
+fi
+
+DATA_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DAEMON_DIR="${DATA_DIR}/daemon"
+
+# Kill the daemon
+DAEMON_PID_FILE="${DAEMON_DIR}/${CAPTURE_SESSION_ID}.daemon.pid"
+if [[ -f "$DAEMON_PID_FILE" ]]; then
+    PID=$(cat "$DAEMON_PID_FILE")
+    kill "$PID" 2>/dev/null
+    rm "$DAEMON_PID_FILE"
+fi
+
+# Update meta.json
+SESSION_DIR="${DATA_DIR}/terminals/${CAPTURE_SESSION_ID}"
+python3 -c "
+import json, time, os
+path = '${SESSION_DIR}/meta.json'
+if os.path.exists(path):
+    with open(path, 'r+') as f:
+        try:
+            meta = json.load(f)
+            meta['ended'] = int(time.time())
+            meta['status'] = 'completed'
+            f.seek(0)
+            json.dump(meta, f, indent=2)
+            f.truncate()
+        except:
+            pass
+"
+
+# Clean up control log
+rm -f "${CAPTURE_CONTROL_LOG}" 2>/dev/null
+
+echo "Capture stopped for ${CAPTURE_SESSION_ID}"
+
+# Unset environment
+unset CAPTURE_CONTROL_LOG CAPTURE_SESSION_DIR CAPTURE_SESSION_ID CAPTURE_LIB_DIR
+
+# End the script session by killing the recorded bash shell ($PPID),
+# which causes the script process (its parent) to exit too.
+kill -HUP $PPID 2>/dev/null

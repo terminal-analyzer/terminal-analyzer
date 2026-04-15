@@ -1,0 +1,267 @@
+/* Regex Bar Styles */
+#regex-bar {
+    background: #282a36;
+    border-bottom: 1px solid #45475a;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.regex-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 250px;
+}
+
+.regex-group>label {
+    font-size: 11px;
+    color: #a6adc8;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.regex-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    background: #181825;
+    border: 1px solid #45475a;
+    border-radius: 4px;
+    padding: 4px;
+    min-height: 32px;
+}
+
+.regex-container:focus-within {
+    border-color: #89b4fa;
+}
+
+.regex-input {
+    background: transparent;
+    border: none;
+    color: #cdd6f4;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    flex: 1;
+    min-width: 120px;
+    outline: none;
+    padding: 4px;
+}
+
+#include-chips,
+#exclude-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+/* Regex Chips */
+.regex-chip {
+    display: inline-flex;
+    align-items: center;
+    background: #313244;
+    border: 1px solid #585b70;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: monospace;
+    font-size: 12px;
+    user-select: none;
+    height: 24px;
+}
+
+.regex-chip .chip-color {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.regex-chip .chip-text {
+    margin-right: 6px;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.regex-chip button {
+    background: transparent;
+    border: none;
+    color: #a6adc8;
+    cursor: pointer;
+    padding: 0 2px;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+}
+
+.regex-chip button:hover {
+    color: #cdd6f4;
+}
+
+.regex-chip button.chip-remove {
+    font-size: 16px;
+    margin-left: 2px;
+}
+
+/* Active regex display beneath each group */
+.regex-active {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #6c7086;
+    min-height: 18px;
+}
+
+.regex-active-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.regex-active .btn-copy-active {
+    background: transparent;
+    border: none;
+    color: #6c7086;
+    cursor: pointer;
+    font-size: 10px;
+    padding: 1px 4px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    transition: color 0.15s;
+}
+
+.regex-active .btn-copy-active:hover {
+    color: #cdd6f4;
+}
+
+.regex-active .btn-copy-active.copied {
+    color: #a6e3a1;
+}
+
+.chip-edit-input {
+    background: #1e1e2e;
+    border: 1px solid #89b4fa;
+    border-radius: 2px;
+    color: #cdd6f4;
+    font-family: monospace;
+    font-size: 12px;
+    padding: 0 4px;
+    height: 18px;
+    width: 120px;
+    outline: none;
+}
+
+/* Global Options */
+#regex-options {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    /* Verify alignment with inputs */
+    font-size: 12px;
+}
+
+#regex-options label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.context-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.context-control label {
+    font-size: 11px;
+    color: #6c7086;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+}
+
+.context-input {
+    width: 40px;
+    background: #181825;
+    border: 1px solid #45475a;
+    color: #cdd6f4;
+    border-radius: 4px;
+    padding: 0 6px;
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    text-align: center;
+    height: 42px;
+    box-sizing: border-box;
+    -moz-appearance: textfield;
+}
+
+.context-input::-webkit-outer-spin-button,
+.context-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.context-input:focus {
+    outline: none;
+    border-color: #89b4fa;
+}
+
+.btn-clear-all {
+    background: transparent;
+    border: none;
+    color: #6c7086;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0 6px;
+    line-height: 1;
+    flex-shrink: 0;
+    opacity: 0.4;
+    transition: all 0.15s;
+}
+
+.btn-clear-all:hover {
+    color: #f38ba8;
+    opacity: 1;
+}
+
+#btn-copy-regex {
+    background: #313244;
+    border: 1px solid #45475a;
+    color: #cdd6f4;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+}
+
+#btn-copy-regex:hover {
+    background: #45475a;
+    border-color: #585b70;
+}
+
+#btn-copy-regex:active {
+    transform: scale(0.95);
+}
+
+#btn-copy-regex.success {
+    background: #a6e3a1;
+    color: #11111b;
+    border-color: #a6e3a1;
+}

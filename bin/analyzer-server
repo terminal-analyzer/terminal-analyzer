@@ -1,0 +1,8 @@
+#!/bin/bash
+# analyzer-server — start the web viewer server
+PORT="${1:-8642}"
+CODE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DATA_DIR="${CODE_DIR}"
+
+echo "Terminal Analyzer server starting on http://localhost:${PORT}"
+python3 "${CODE_DIR}/lib/server.py" --port "$PORT" --data-dir "$DATA_DIR"

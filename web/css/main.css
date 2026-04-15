@@ -1,0 +1,265 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top right, #1e1e2e, #11111b);
+    color: #cdd6f4;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+}
+
+/* Grid layout: main (sidebar + content) */
+body {
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr;
+}
+
+#session-bar {
+    display: flex;
+    align-items: center;
+    background: rgba(24, 24, 37, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(69, 71, 90, 0.5);
+    padding: 0 12px;
+    gap: 8px;
+    z-index: 100;
+}
+
+.session-tab {
+    padding: 6px 16px;
+    border-radius: 6px 6px 0 0;
+    background: rgba(49, 50, 68, 0.5);
+    cursor: pointer;
+    margin-right: 4px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid transparent;
+    border-bottom: none;
+    font-size: 13px;
+    color: #a6adc8;
+}
+
+.session-tab:hover {
+    background: rgba(69, 71, 90, 0.8);
+    color: #cdd6f4;
+}
+
+.session-tab.active {
+    background: #313244;
+    color: #f5c2e7;
+    font-weight: 600;
+    border-color: rgba(69, 71, 90, 0.5);
+}
+
+.session-tab.active {
+    background: #45475a;
+    font-weight: bold;
+}
+
+/* Main container — sidebar + content */
+#main-container {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+#sidebar {
+    background: rgba(24, 24, 37, 0.95);
+    border-right: 1px solid rgba(69, 71, 90, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#command-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px;
+}
+
+.command-entry {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-bottom: 2px;
+    transition: background 0.15s ease;
+    border: 1px solid transparent;
+}
+
+.command-entry:hover {
+    background: rgba(49, 50, 68, 0.6);
+}
+
+.command-entry.active {
+    background: rgba(69, 71, 90, 0.8);
+    border-color: rgba(144, 147, 184, 0.3);
+}
+
+.terminal-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    display: inline-block;
+}
+
+.cmd-text {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 8px;
+    font-family: monospace;
+}
+
+.cmd-time {
+    font-size: 11px;
+    color: #a6adc8;
+}
+
+/* Content area */
+#content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+#command-header {
+    background: #181825;
+    padding: 6px 12px;
+    border-bottom: 1px solid #45475a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.cmd-header-left {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.cmd-header-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.cmd-header-cmd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: #cdd6f4;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cmd-header-sep {
+    width: 1px;
+    height: 14px;
+    background: #45475a;
+    margin: 0 10px;
+    flex-shrink: 0;
+}
+
+.cmd-header-meta {
+    font-size: 11px;
+    color: #6c7086;
+    white-space: nowrap;
+}
+
+.cmd-header-lines {
+    font-size: 11px;
+    color: #a6adc8;
+    white-space: nowrap;
+}
+
+.cmd-header-lines .line-count-filtered {
+    color: #f9e2af;
+}
+
+.btn-header-action {
+    background: #313244;
+    border: 1px solid #45475a;
+    color: #a6adc8;
+    padding: 3px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    transition: all 0.15s;
+}
+
+.btn-header-action:hover {
+    background: #45475a;
+    color: #cdd6f4;
+}
+
+#btn-diff-select {
+    background: #313244;
+    border: 1px solid #45475a;
+    color: #a6adc8;
+    padding: 3px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+#btn-diff-select:hover {
+    background: #45475a;
+    color: #cdd6f4;
+}
+
+#btn-diff-select.active {
+    background: #89b4fa;
+    color: #11111b;
+    border-color: #89b4fa;
+}
+
+#viewer-pane {
+    flex: 1;
+    overflow: auto;
+    background: #1e1e2e;
+    padding: 8px;
+}
+
+#viewer-content pre {
+    margin: 0;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-all;
+}
+
+/* Virtual Scroller Support */
+.vs-viewport {
+    scrollbar-width: thin;
+    scrollbar-color: #45475a transparent;
+}
+
+.vs-viewport::-webkit-scrollbar {
+    width: 6px;
+}
+
+.vs-viewport::-webkit-scrollbar-thumb {
+    background-color: #45475a;
+    border-radius: 10px;
+}
+
+/* Virtual scroller elements are now styled in viewer.css */

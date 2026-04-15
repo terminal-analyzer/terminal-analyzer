@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal Analyzer</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/viewer.css">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+</head>
+
+<body>
+    <!-- Main Content Area -->
+    <div id="main-container">
+        <!-- Sidebar (command history only) -->
+        <div id="sidebar">
+            <div id="history-section">
+                <div class="sidebar-sec-header">
+                    <span>COMMAND HISTORY</span>
+                </div>
+                <div id="command-list">
+                    <!-- Dynamically populated command entries -->
+                    <div class="command-entry placeholder">Loading...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Content -->
+        <div id="content">
+            <!-- Terminal Sources Bar -->
+            <div id="sources-bar">
+                <button id="btn-connect-helper" title="How to connect a terminal">+</button>
+                <div id="terminal-legend"></div>
+            </div>
+            <!-- Regex Bar -->
+            <div id="regex-bar">
+                <div class="regex-group" id="regex-include">
+                    <label>INCLUDE</label>
+                    <div class="regex-container">
+                        <div id="include-chips"></div>
+                        <input type="text" class="regex-input" id="include-input" placeholder="Regex...">
+                        <button class="btn-clear-all" id="btn-clear-include" title="Clear All">×</button>
+                    </div>
+                    <div class="regex-active" id="include-active"></div>
+                </div>
+                <div class="context-control">
+                    <label for="context-lines">CONTEXT</label>
+                    <input type="number" id="context-lines" min="0" max="50" value="0" class="context-input">
+                </div>
+                <div class="regex-group" id="regex-exclude">
+                    <label>EXCLUDE</label>
+                    <div class="regex-container">
+                        <div id="exclude-chips"></div>
+                        <input type="text" class="regex-input" id="exclude-input" placeholder="Regex...">
+                        <button class="btn-clear-all" id="btn-clear-exclude" title="Clear All">×</button>
+                    </div>
+                    <div class="regex-active" id="exclude-active"></div>
+                </div>
+                <div id="regex-options">
+                    <label title="Case Insensitive"><input type="checkbox" id="regex-case"> Aa</label>
+                </div>
+            </div>
+
+            <!-- Command Header (shows currently selected command metadata) -->
+            <div id="command-header" class="hidden">
+                <div class="cmd-header-left">
+                    <span id="cmd-string" class="cmd-header-cmd"></span>
+                    <span class="cmd-header-sep"></span>
+                    <span id="cmd-timestamp" class="cmd-header-meta"></span>
+                    <span class="cmd-header-sep"></span>
+                    <span id="cmd-exit-code" class="cmd-header-meta"></span>
+                </div>
+                <div class="cmd-header-right">
+                    <span id="cmd-line-count" class="cmd-header-lines"></span>
+                    <button id="btn-deselect-all" class="btn-selection-action">Deselect</button>
+                    <button id="btn-copy-selection" class="btn-selection-action">Copy <span class="selection-count"
+                            id="copy-sel-count"></span></button>
+                    <button id="btn-save-selection" class="btn-selection-action">Save <span class="selection-count"
+                            id="save-sel-count"></span></button>
+                    <button id="btn-scroll-top" class="btn-header-action" title="Scroll to top">&#8613;</button>
+                    <button id="btn-scroll-bottom" class="btn-header-action" title="Scroll to bottom">&#8615;</button>
+                    <button id="btn-diff-select">Diff</button>
+                </div>
+            </div>
+
+            <!-- Viewing Pane (single command view) -->
+            <div id="viewer-pane">
+                <div id="viewer-content">
+                    <!-- Output lines rendered here -->
+                    <pre>Select a command to view output.</pre>
+                </div>
+            </div>
+
+            <div id="diff-pane" class="hidden">
+                <div class="diff-header">
+                    <div class="diff-title">Diff View</div>
+                    <button id="btn-close-diff">Close</button>
+                </div>
+                <div class="diff-container">
+                    <div class="diff-side" id="diff-left">
+                        <div class="diff-meta" id="diff-left-meta"></div>
+                        <div class="diff-content" id="diff-left-content"></div>
+                    </div>
+                    <div class="diff-side" id="diff-right">
+                        <div class="diff-meta" id="diff-right-meta"></div>
+                        <div class="diff-content" id="diff-right-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Modal -->
+    <div id="session-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Create Session</h3>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="session-name-input" placeholder="e.g. Debugging Firewall">
+            </div>
+            <div class="form-group">
+                <label>Select Terminals</label>
+                <div id="session-terminals-list">
+                    <!-- Checkboxes populated by JS -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-cancel-session">Cancel</button>
+                <button id="btn-save-session" class="primary">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructor Modal (Connect Terminal) -->
+    <div id="connect-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Connect a Terminal</h3>
+            <p>To record commands from a real terminal, run the following in your shell:</p>
+            <div class="code-block-container">
+                <pre><code>./bin/capture-start [label]</code></pre>
+                <button class="btn-copy-code" data-code="./bin/capture-start ">Copy</button>
+            </div>
+            <p class="modal-note">This script initializes the capture daemon and hooks into your bash session.</p>
+            <div class="modal-actions">
+                <button id="btn-close-connect" class="primary">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <link rel="stylesheet" href="css/manager.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/diff.css">
+    <link rel="stylesheet" href="css/regex.css">
+    <script src="js/regex.js"></script>
+    <script src="js/sessions.js"></script>
+    <script src="js/virtual.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/diff.js"></script>
+    <script src="js/viewer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

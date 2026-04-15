@@ -1,0 +1,200 @@
+/* Viewer Pane Styles */
+
+#viewer-pane {
+    background: #1e1e2e;
+    color: #cdd6f4;
+    padding: 0;
+    overflow-y: auto;
+    position: relative;
+}
+
+#viewer-content {
+    padding: 10px;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+.output-line {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 13px;
+    height: 28px;
+    line-height: 28px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-bottom: 1px solid rgba(69, 71, 90, 0.1);
+    white-space: pre;
+    overflow: visible;
+}
+
+.output-line:hover {
+    background: rgba(205, 214, 244, 0.03);
+}
+
+.line-number {
+    flex: 0 0 60px;
+    width: 60px;
+    color: #6c7086;
+    margin-right: 16px;
+    user-select: none;
+    text-align: right;
+    font-size: 11px;
+    opacity: 0.5;
+    font-variant-numeric: tabular-nums;
+}
+
+.line-content {
+    flex: 1;
+    color: #cdd6f4;
+    white-space: pre;
+}
+
+.line-content {
+    flex: 1;
+}
+
+/* Scrollbar styling */
+#viewer-pane::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+#viewer-pane::-webkit-scrollbar-track {
+    background: #181825;
+}
+
+#viewer-pane::-webkit-scrollbar-thumb {
+    background: #45475a;
+    border-radius: 5px;
+    border: 2px solid #181825;
+}
+
+#viewer-pane::-webkit-scrollbar-thumb:hover {
+    background: #585b70;
+}
+
+.regex-match {
+    border-radius: 2px;
+    padding: 1px 0;
+    font-weight: 500;
+}
+
+/* Cycle colors for matches */
+.match-0 {
+    background: rgba(250, 179, 135, 0.3);
+    color: #fab387;
+}
+
+/* Peach */
+.match-1 {
+    background: rgba(137, 180, 250, 0.3);
+    color: #89b4fa;
+}
+
+/* Blue */
+.match-2 {
+    background: rgba(166, 227, 161, 0.3);
+    color: #a6e3a1;
+}
+
+/* Green */
+.match-3 {
+    background: rgba(180, 190, 254, 0.3);
+    color: #b4befe;
+}
+
+/* Lavender */
+.match-pending {
+    border-bottom: 1px dashed #f9e2af;
+    background: rgba(249, 226, 175, 0.1);
+}
+
+/* Line selection states */
+.output-line.line-active {
+    background: rgba(137, 180, 250, 0.12);
+}
+
+.output-line.line-selected {
+    background: rgba(249, 226, 175, 0.08);
+    border-left: 3px solid #f9e2af;
+    padding-left: 9px;
+}
+
+.output-line.line-selected.line-active {
+    background: rgba(137, 180, 250, 0.15);
+    border-left: 3px solid #89b4fa;
+    padding-left: 9px;
+}
+
+.output-line.line-highlighted {
+    background: rgba(180, 190, 254, 0.1);
+    border-left: 3px solid rgba(180, 190, 254, 0.4);
+    padding-left: 9px;
+}
+
+.output-line.line-context {
+    opacity: 0.5;
+}
+
+.output-line.line-context .line-number {
+    color: #45475a;
+}
+
+.output-line.line-selected .line-number {
+    opacity: 0.8;
+    color: #f9e2af;
+}
+
+.selection-indicator {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #f9e2af;
+    flex-shrink: 0;
+    margin-right: 4px;
+}
+
+.vs-viewport:focus {
+    outline: none;
+}
+
+/* Selection action buttons */
+.btn-selection-action {
+    background: #313244;
+    border: 1px solid #45475a;
+    color: #a6adc8;
+    padding: 3px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.15s;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    visibility: hidden;
+}
+
+.btn-selection-action.visible {
+    visibility: visible;
+}
+
+.btn-selection-action:hover {
+    background: #45475a;
+    color: #cdd6f4;
+}
+
+.btn-selection-action.copied {
+    background: #a6e3a1;
+    color: #11111b;
+    border-color: #a6e3a1;
+}
+
+.selection-count {
+    font-size: 10px;
+    background: rgba(249, 226, 175, 0.2);
+    color: #f9e2af;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 600;
+}

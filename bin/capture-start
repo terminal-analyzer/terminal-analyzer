@@ -1,0 +1,84 @@
+#!/bin/bash
+# capture-start — initialize capture for the current terminal session
+# Usage: capture-start [session-label]
+
+CODE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+DATA_DIR="${CODE_DIR}"
+LABEL="${1:-$$}"
+# Sanitize tty name for filename usage
+TTY_SHORT=$(tty | sed 's|/dev/||; s|/||g')  # e.g., "pts3"
+TIMESTAMP=$(date +%s)
+SESSION_ID="${LABEL}_${TTY_SHORT}_${TIMESTAMP}"
+SESSION_DIR="${DATA_DIR}/terminals/${SESSION_ID}"
+DAEMON_DIR="${DATA_DIR}/daemon"
+CONTROL_LOG="${DAEMON_DIR}/${TTY_SHORT}_${TIMESTAMP}.control.log"
+SCRIPT_LOG="${DAEMON_DIR}/${TTY_SHORT}_${TIMESTAMP}.script.log"
+
+# Create directories
+mkdir -p "$SESSION_DIR" "$DAEMON_DIR"
+
+# Create control log file (hooks append to this, daemon tails it)
+touch "$CONTROL_LOG"
+
+# Write terminal source metadata
+cat > "${SESSION_DIR}/meta.json" << EOF
+{
+  "id": "${SESSION_ID}",
+  "label": "${LABEL}",
+  "tty": "$(tty)",
+  "pid": $$,
+  "started": ${TIMESTAMP},
+  "ended": null,
+  "status": "live",
+  "shell": "bash",
+  "user": "$(whoami)",
+  "hostname": "$(hostname)",
+  "cwd_initial": "${PWD}",
+  "adapter_type": "bash_capture",
+  "adapter_config": {}
+}
+EOF
+
+# Start the capture daemon for this terminal (background)
+# We use nohup to ensure it keeps running
+nohup python3 "${CODE_DIR}/lib/capture-daemon.py" \
+    --control-log "$CONTROL_LOG" \
+    --script-log "$SCRIPT_LOG" \
+    --output-dir "$SESSION_DIR" \
+    --terminal-id "$SESSION_ID" > "${DAEMON_DIR}/${SESSION_ID}.daemon.log" 2>&1 < /dev/null &
+DAEMON_PID=$!
+echo "$DAEMON_PID" > "${DAEMON_DIR}/${SESSION_ID}.daemon.pid"
+
+# Wait for daemon to be ready
+READY_FILE="${DAEMON_DIR}/${SESSION_ID}.ready"
+for i in $(seq 1 30); do
+    [[ -f "$READY_FILE" ]] && break
+    sleep 0.1
+done
+rm -f "$READY_FILE"
+
+# Export environment for hooks
+export CAPTURE_CONTROL_LOG="$CONTROL_LOG"
+export CAPTURE_SESSION_DIR="$SESSION_DIR"
+export CAPTURE_SESSION_ID="$SESSION_ID"
+export CAPTURE_LIB_DIR="${CODE_DIR}/lib"
+
+# Source the hook script
+source "${CODE_DIR}/lib/capture-hooks.sh"
+
+echo "Capture started. Session ID: ${SESSION_ID}"
+echo "Run 'capture-stop' or 'exit' to end capture."
+
+# Start script to capture raw terminal output
+# -f flushes after each write (important for live capture)
+# We use a temporary init file to ensure hooks are sourced in the new shell
+INIT_FILE=$(mktemp)
+cat > "$INIT_FILE" << EOF
+[[ -f ~/.bashrc ]] && source ~/.bashrc
+source "${CODE_DIR}/lib/capture-hooks.sh"
+# rm -f "$INIT_FILE"
+EOF
+
+# The script command replaces the current shell, so we exec it
+# We tell script to run bash with our init file, forced interactive
+exec script -f "$SCRIPT_LOG" -q -c "bash --rcfile $INIT_FILE -i"

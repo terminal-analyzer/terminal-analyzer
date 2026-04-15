@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+
+# Data directories
+/sessions/
+/terminals/
+
+# Test outputs
+/tests/test_output.txt
+/daemon/*.log
+/daemon/*.pid
+/daemon/*.fifo
